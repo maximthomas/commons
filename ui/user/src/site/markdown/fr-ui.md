@@ -122,19 +122,54 @@ making development, debugging and testing of the FR-UI easier.
 
 <h1 id="launching">Launching</h1>
 
-**Non-optimized**
+From the Commons repository root, install the current UI archives and prepare the mock resources.
 
-For non-optimized version run mvn clean install inside forgerock-ui-mock module
+```sh
+mvn -pl ui/user -am clean install
+mvn -pl ui/mock clean process-resources
+```
 
-For the non-optimized version, open it directly in firefox after that completes by opening forgerock-ui-mock/target/www/index.html.
+Use the same local Maven repository for both commands. Maven installs the pinned Node.js and npm
+in `ui/node` and installs the mock npm dependencies.
+Run these commands from the Commons repository root in a POSIX shell.
 
-You can also open the non-optimized version in any browser if you host it through a web server.
+```sh
+cd ui/mock
+export PATH="$PWD/../node:$PATH"
+npm run build
+npm run check:browser
+```
 
-**Optimized**
+The build compiles the styles and Footer, optimizes `target/www/main.js`, and runs QUnit in Chromium.
+It uses the application assets Maven staged in `target/www`. After editing JavaScript, Less, or other
+resources staged by Maven, rerun the mock preparation command before rebuilding without the watcher.
+For changes in `ui/commons` or `ui/user`, reinstall the UI archives with the first Maven command
+before preparing the mock.
 
-For optimized version run with mvn clean install -Pproduction parameter.
+The browser check serves `target/www` over local HTTP and verifies the running application's Footer.
+It requires a working Chrome sandbox. If Chrome reports `No usable sandbox!` on Ubuntu with AppArmor,
+set `PUPPETEER_EXECUTABLE_PATH` to a system-installed Chrome binary with a configured sandbox,
+such as `/opt/google/chrome/chrome` for Chrome Stable.
+See [Puppeteer's Ubuntu AppArmor guidance](https://pptr.dev/troubleshooting#issues-with-apparmor-on-ubuntu).
 
-If you use the optimized version, you should be able to open that same file directly with any browser.
+Run `npm run dev` from `ui/mock` to update the unoptimized application and rerun QUnit when
+JavaScript, resources, or tests change. Once the initial dev cycle completes, open a second terminal
+in `ui/mock` with the same `PATH` setting and run `npm run check:browser` again.
+After `npm run build` succeeds or `npm run dev` completes its first cycle, use `npm run test:qunit`
+to rerun QUnit against the application and tests already staged in `target/www` and `target/test`.
+
+Edit `ui/mock/src/main/esm/Footer.js` for the mock Footer in both npm workflows. During this stage,
+Maven still runs Grunt at compile time and uses the legacy AMD Footer at
+`ui/mock/src/main/js/org/forgerock/mock/ui/common/components/Footer.js`.
+
+Serve `target/www` with the command below and open `http://localhost:8080/` to explore the application.
+
+```sh
+python3 -m http.server --bind 127.0.0.1 --directory target/www 8080
+```
+
+After deleting or renaming source files, stop the watcher and repeat both Maven commands from the
+repository root to remove stale files. Then restart the watcher or rerun the build from `ui/mock`.
 
 **Login Credentials** 
 

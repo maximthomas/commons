@@ -1,0 +1,9 @@
+{
+    "env": {
+        "amd": false,
+        "es6": true
+    },
+    "parserOptions": {
+        "sourceType": "module"
+    }
+}
