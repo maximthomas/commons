@@ -141,11 +141,27 @@ npm run check:browser
 ```
 
 The build compiles the styles and Footer, optimizes `target/www/main.js`, and runs QUnit in Chromium.
+It uses the application assets Maven staged in `target/www`. After editing JavaScript, Less, or other
+resources staged by Maven, rerun the mock preparation command before rebuilding without the watcher.
+For changes in `ui/commons` or `ui/user`, reinstall the UI archives with the first Maven command
+before preparing the mock.
+
 The browser check serves `target/www` over local HTTP and verifies the running application's Footer.
+It requires a working Chrome sandbox. If Chrome reports `No usable sandbox!` on Ubuntu with AppArmor,
+set `PUPPETEER_EXECUTABLE_PATH` to a system-installed Chrome binary with a configured sandbox,
+such as `/opt/google/chrome/chrome` for Chrome Stable.
+See [Puppeteer's Ubuntu AppArmor guidance](https://pptr.dev/troubleshooting#issues-with-apparmor-on-ubuntu).
 
 Run `npm run dev` from `ui/mock` to update the unoptimized application and rerun QUnit when
 JavaScript, resources, or tests change. Once the initial dev cycle completes, open a second terminal
 in `ui/mock` with the same `PATH` setting and run `npm run check:browser` again.
+After `npm run build` succeeds or `npm run dev` completes its first cycle, use `npm run test:qunit`
+to rerun QUnit against the application and tests already staged in `target/www` and `target/test`.
+
+Edit `ui/mock/src/main/esm/Footer.js` for the mock Footer in both npm workflows. During this stage,
+Maven still runs Grunt at compile time and uses the legacy AMD Footer at
+`ui/mock/src/main/js/org/forgerock/mock/ui/common/components/Footer.js`.
+
 Serve `target/www` with the command below and open `http://localhost:8080/` to explore the application.
 
 ```sh
