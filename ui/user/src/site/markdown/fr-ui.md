@@ -130,7 +130,7 @@ mvn -pl ui/mock clean process-resources
 ```
 
 Use the same local Maven repository for both commands. Maven installs the pinned Node.js and npm
-in `ui/node` and installs the mock npm dependencies with `npm ci`.
+in `ui/node` and installs the mock npm dependencies with `npm install`.
 Run these commands from the Commons repository root in a POSIX shell.
 
 ```sh
