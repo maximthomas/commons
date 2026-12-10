@@ -1,5 +1,5 @@
-const { copyFile, cp, readFile, rm, writeFile } = require("node:fs/promises");
-const { resolve } = require("node:path");
+const { copyFile, cp, mkdir, readFile, rm, writeFile } = require("node:fs/promises");
+const { dirname, resolve } = require("node:path");
 const util = require("node:util");
 const less = require("less-legacy");
 const CleanCSS = require("less-plugin-clean-css");
@@ -31,7 +31,9 @@ async function compileStyles() {
 async function compileFooter() {
     const { build } = await import("vite");
     await build();
-    await copyFile("target/footer/Footer.js", `${www}/${footerId}.js`);
+    const destination = `${www}/${footerId}.js`;
+    await mkdir(dirname(destination), { recursive: true });
+    await copyFile("target/footer/Footer.js", destination);
 }
 
 async function restoreMain() {
