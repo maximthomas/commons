@@ -130,7 +130,7 @@ mvn -pl ui/mock clean process-resources
 ```
 
 Use the same local Maven repository for both commands. Maven installs the pinned Node.js and npm
-in `ui/node` and installs the mock npm dependencies.
+in `ui/node` and installs the mock npm dependencies with `npm install`.
 Run these commands from the Commons repository root in a POSIX shell.
 
 ```sh
@@ -158,9 +158,8 @@ in `ui/mock` with the same `PATH` setting and run `npm run check:browser` again.
 After `npm run build` succeeds or `npm run dev` completes its first cycle, use `npm run test:qunit`
 to rerun QUnit against the application and tests already staged in `target/www` and `target/test`.
 
-Edit `ui/mock/src/main/esm/Footer.js` for the mock Footer in both npm workflows. During this stage,
-Maven still runs Grunt at compile time and uses the legacy AMD Footer at
-`ui/mock/src/main/js/org/forgerock/mock/ui/common/components/Footer.js`.
+Maven runs `npm run build` in its compile phase. Edit `ui/mock/src/main/esm/Footer.js` to update
+the mock Footer used by both the Maven build and the watcher.
 
 Serve `target/www` with the command below and open `http://localhost:8080/` to explore the application.
 
