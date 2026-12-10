@@ -1,0 +1,7 @@
+{
+  "rules": {
+    "indent": "off",
+    "indent-legacy": [2, 4, { "SwitchCase": 1, "VariableDeclarator": 1 }],
+    "no-multi-spaces": [1, { "ignoreEOLComments": true }]
+  }
+}

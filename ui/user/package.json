@@ -3,11 +3,11 @@
   "description": "ForgeRock UI Commons User",
   "private": true,
   "scripts": {
-    "lint": "eslint --format ./node_modules/eslint-formatter-warning-summary \"src/main/js/**/*.js\"",
+    "lint": "eslint --config ../.eslintrc-npm.json --format ./node_modules/eslint-formatter-warning-summary \"src/main/js/**/*.js\"",
     "build": "npm run lint"
   },
   "devDependencies": {
-    "eslint": "3.19.0",
+    "eslint": "4.18.2",
     "eslint-formatter-warning-summary": "^1.0.1",
     "grunt": "1.6.2",
     "grunt-cli": "1.4.3",
