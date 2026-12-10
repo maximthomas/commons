@@ -3,6 +3,8 @@
   "description": "ForgeRock UI Commons",
   "private": true,
   "scripts": {
+    "lint": "eslint --config ../.eslintrc-npm.json --format ./node_modules/eslint-formatter-warning-summary \"src/main/js/**/*.js\"",
+    "build": "npm run lint",
     "clean:jsdoc": "rimraf jsdoc",
     "prejsdoc": "npm run clean:jsdoc -s",
     "jsdoc": "jsdoc --configure jsdoc.json"
