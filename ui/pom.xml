@@ -32,6 +32,7 @@
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <node.install.directory>${project.parent.basedir}</node.install.directory>
+    <skip.grunt>false</skip.grunt>
     <jquery.version>3.7.1</jquery.version>
     <sinon.version>15.2.0</sinon.version>
   </properties>
@@ -558,6 +559,8 @@
               <phase>compile</phase>
               <configuration>
                 <arguments>run build</arguments>
+                <!-- Keep the legacy compile skip flag. skip.npm controls dependency installation. -->
+                <skip>${skip.grunt}</skip>
               </configuration>
             </execution>
           </executions>
