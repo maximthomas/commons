@@ -7,6 +7,5 @@ target
 dependency-reduced-pom.xml
 node_modules
 package-lock.json
-!/mock/package-lock.json
 node/
 .DS_Store
